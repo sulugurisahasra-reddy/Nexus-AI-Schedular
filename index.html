@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEXUS AI Scheduler — Smart Timetable Generation</title>
+  <meta name="description" content="Smart Timetable Generation Powered by Intelligent Algorithms" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,300;0,14..32,400;0,14..32,500;0,14..32,600;0,14..32,700;0,14..32,800;0,14..32,900;1,14..32,300&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+
+<canvas id="particles-canvas"></canvas>
+
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <div class="nav-logo">
+      <div class="nav-logo-icon">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none"><path d="M12 2L2 7l10 5 10-5-10-5z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M2 17l10 5 10-5" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="M2 12l10 5 10-5" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+      </div>
+      <span>NEXUS</span>
+    </div>
+    <div class="nav-links">
+      <a class="nav-link active" data-section="hero">Home</a>
+      <a class="nav-link" data-section="dashboard">Dashboard</a>
+      <a class="nav-link" data-section="generator">Generator</a>
+      <a class="nav-link" data-section="analytics">Analytics</a>
+      <a class="nav-link" data-section="graph">Graph</a>
+    </div>
+    <div class="nav-actions">
+      <select id="global-dept" class="dept-select">
+        <option value="CSE">CSE</option>
+        <option value="AIML">AI &amp; ML</option>
+        <option value="ECE">ECE</option>
+        <option value="IT">IT</option>
+        <option value="MECH">Mechanical</option>
+        <option value="CIVIL">Civil</option>
+      </select>
+      <button class="btn-gen-nav" id="nav-generate-btn">Generate</button>
+    </div>
+    <button class="nav-hamburger" id="nav-hamburger"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<div class="mobile-nav" id="mobile-nav">
+  <a class="mobile-nav-link" data-section="hero">Home</a>
+  <a class="mobile-nav-link" data-section="dashboard">Dashboard</a>
+  <a class="mobile-nav-link" data-section="generator">Generator</a>
+  <a class="mobile-nav-link" data-section="analytics">Analytics</a>
+  <a class="mobile-nav-link" data-section="graph">Graph</a>
+</div>
+
+<!-- ═══════════ HERO ═══════════ -->
+<section class="section active" id="hero">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-glow hero-glow-1"></div>
+  <div class="hero-glow hero-glow-2"></div>
+  <div class="hero-content">
+    <div class="hero-badge reveal">
+      <span class="badge-dot"></span>
+      AI-Powered Scheduling System v2.0
+    </div>
+    <h1 class="hero-title reveal">
+      <span class="hero-line-1">NEXUS</span>
+      <span class="hero-line-2 grad">AI Scheduler</span>
+    </h1>
+    <p class="hero-sub reveal">Smart Timetable Generation Powered by<br/>Intelligent Algorithms</p>
+    <div class="hero-btns reveal">
+      <button class="btn-primary" id="hero-generate-btn">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+        Generate Timetable
+      </button>
+      <button class="btn-secondary" id="hero-dashboard-btn">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        Open Dashboard
+      </button>
+      <button class="btn-ghost" id="hero-analytics-btn">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        Explore Analytics
+      </button>
+    </div>
+    <div class="hero-stats reveal">
+      <div class="hstat">
+        <div class="hstat-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg></div>
+        <div class="hstat-label">AI Engine</div>
+        <div class="hstat-val green">Active</div>
+      </div>
+      <div class="hstat">
+        <div class="hstat-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+        <div class="hstat-label">Efficiency</div>
+        <div class="hstat-val" id="hero-eff">0%</div>
+      </div>
+      <div class="hstat">
+        <div class="hstat-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+        <div class="hstat-label">Faculty</div>
+        <div class="hstat-val" id="hero-faculty">0</div>
+      </div>
+      <div class="hstat">
+        <div class="hstat-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+        <div class="hstat-label">Slots/Week</div>
+        <div class="hstat-val" id="hero-slots">0</div>
+      </div>
+    </div>
+    <div class="dept-pills reveal">
+      <span class="dept-pill active" data-dept="CSE">CSE</span>
+      <span class="dept-pill" data-dept="AIML">AI &amp; ML</span>
+      <span class="dept-pill" data-dept="ECE">ECE</span>
+      <span class="dept-pill" data-dept="IT">IT</span>
+      <span class="dept-pill" data-dept="MECH">Mechanical</span>
+      <span class="dept-pill" data-dept="CIVIL">Civil</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ DASHBOARD ═══════════ -->
+<section class="section" id="dashboard">
+  <div class="sec-header">
+    <div>
+      <h2 class="sec-title">AI Dashboard</h2>
+      <p class="sec-desc">Real-time scheduling intelligence and insights</p>
+    </div>
+    <div class="view-tabs">
+      <button class="view-tab active" data-view="today">Today</button>
+      <button class="view-tab" data-view="week">Week</button>
+      <button class="view-tab" data-view="semester">Semester</button>
+    </div>
+  </div>
+
+  <div class="stats-row">
+    <div class="stat-card">
+      <div class="stat-icon blue"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></div>
+      <div><div class="stat-val" id="stat-eff">94%</div><div class="stat-lbl">Efficiency</div></div>
+      <div class="stat-trend up">+2.4%</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon violet"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></div>
+      <div><div class="stat-val" id="stat-rooms">87%</div><div class="stat-lbl">Room Util.</div></div>
+      <div class="stat-trend up">+1.1%</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon cyan"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></div>
+      <div><div class="stat-val" id="stat-load">92%</div><div class="stat-lbl">Faculty Load</div></div>
+      <div class="stat-trend dn">-0.3%</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon green"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg></div>
+      <div><div class="stat-val" id="stat-conf">2</div><div class="stat-lbl">Conflicts</div></div>
+      <div class="stat-trend up" style="color:var(--green)">↓ Low</div>
+    </div>
+  </div>
+
+  <div class="dash-grid">
+    <div class="glass-card" style="grid-area:tt">
+      <div class="card-hd"><span class="card-ttl">Today's Schedule</span><span class="cbadge" id="dash-dept">CSE — Sem 5</span></div>
+      <div id="dash-mini-tt"></div>
+    </div>
+    <div class="glass-card ai-card" style="grid-area:ai">
+      <div class="card-hd"><span class="card-ttl"><span class="aipulse"></span>AI Assistant</span><span class="ai-online">Online</span></div>
+      <div class="ai-msgs" id="ai-msgs"></div>
+      <div class="ai-inp-row">
+        <input class="ai-inp" id="ai-input" placeholder="Ask AI about your schedule…" />
+        <button class="ai-send" id="ai-send"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg></button>
+      </div>
+    </div>
+    <div class="glass-card" style="grid-area:fa">
+      <div class="card-hd"><span class="card-ttl">Faculty Allocation</span><span class="cbadge" id="fac-dept">CSE</span></div>
+      <div id="faculty-list"></div>
+    </div>
+    <div class="glass-card" style="grid-area:rm">
+      <div class="card-hd"><span class="card-ttl">Room Status</span><span class="live-badge"><span class="live-dot"></span>Live</span></div>
+      <div class="room-grid" id="room-grid"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ GENERATOR ═══════════ -->
+<section class="section" id="generator">
+  <div class="sec-header">
+    <div>
+      <h2 class="sec-title">Timetable Generator</h2>
+      <p class="sec-desc">AI-powered intelligent scheduling with backtracking</p>
+    </div>
+    <div style="display:flex;gap:10px;align-items:center">
+      <select class="dept-select-sm" id="gen-dept">
+        <option value="CSE">CSE</option><option value="AIML">AI &amp; ML</option><option value="ECE">ECE</option><option value="IT">IT</option><option value="MECH">Mechanical</option><option value="CIVIL">Civil</option>
+      </select>
+      <button class="btn-primary" id="start-gen-btn">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+        Start AI Generation
+      </button>
+    </div>
+  </div>
+  <div class="gen-layout">
+    <div class="gen-main">
+      <div class="glass-card tt-wrap">
+        <div class="tt-header">
+          <div class="tt-corner">Time</div>
+          <div class="tt-day">Mon</div><div class="tt-day">Tue</div><div class="tt-day">Wed</div>
+          <div class="tt-day">Thu</div><div class="tt-day">Fri</div><div class="tt-day">Sat</div>
+        </div>
+        <div id="tt-body"></div>
+      </div>
+      <div class="tt-legend">
+        <span class="leg-item"><span class="leg-dot active"></span>Active</span>
+        <span class="leg-item"><span class="leg-dot conflict"></span>Conflict</span>
+        <span class="leg-item"><span class="leg-dot lab"></span>Lab</span>
+        <span class="leg-item"><span class="leg-dot free"></span>Free</span>
+      </div>
+    </div>
+    <div class="gen-side">
+      <div class="glass-card log-card">
+        <div class="card-hd">
+          <span class="card-ttl"><span class="aipulse"></span>AI Log</span>
+          <span class="cbadge" id="gen-pct">0%</span>
+        </div>
+        <div class="prog-wrap"><div class="prog-bar" id="gen-prog"></div></div>
+        <div class="ai-log" id="ai-log"></div>
+      </div>
+      <div class="glass-card subj-card">
+        <div class="card-hd"><span class="card-ttl">Subjects</span><span class="cbadge" id="subj-dept">CSE</span></div>
+        <div id="subj-list"></div>
+      </div>
+      <div class="glass-card drag-hint">
+        <div class="drag-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 9l4 4 4-4M9 13V5M19 15l-4-4-4 4M15 11v8"/></svg></div>
+        <div>
+          <div class="drag-title">Drag &amp; Drop</div>
+          <div class="drag-desc">Drag subjects to rearrange. AI detects conflicts instantly.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ ANALYTICS ═══════════ -->
+<section class="section" id="analytics">
+  <div class="sec-header">
+    <div>
+      <h2 class="sec-title">Analytics</h2>
+      <p class="sec-desc">Deep scheduling intelligence and performance metrics</p>
+    </div>
+    <select class="dept-select-sm" id="analytics-dept">
+      <option value="CSE">CSE</option><option value="AIML">AI &amp; ML</option><option value="ECE">ECE</option><option value="IT">IT</option><option value="MECH">Mechanical</option><option value="CIVIL">Civil</option>
+    </select>
+  </div>
+  <div class="analytics-grid">
+    <div class="glass-card ring-card">
+      <div class="card-hd"><span class="card-ttl">Efficiency Score</span></div>
+      <div class="ring-wrap">
+        <svg class="pring" viewBox="0 0 120 120">
+          <circle class="pring-track" cx="60" cy="60" r="48"/>
+          <circle class="pring-fill" cx="60" cy="60" r="48" id="eff-ring"/>
+        </svg>
+        <div class="ring-center"><div class="ring-val" id="ring-eff">94%</div><div class="ring-lbl">Optimal</div></div>
+      </div>
+    </div>
+    <div class="glass-card chart-card">
+      <div class="card-hd"><span class="card-ttl">Subject Distribution</span></div>
+      <div class="bar-chart" id="bar-chart"></div>
+    </div>
+    <div class="glass-card">
+      <div class="card-hd"><span class="card-ttl">Room Utilization</span></div>
+      <div id="util-bars"></div>
+    </div>
+    <div class="glass-card hm-card">
+      <div class="card-hd">
+        <span class="card-ttl">Schedule Heatmap</span>
+        <div class="hm-legend"><span class="hm-lo"></span>Low<span class="hm-hi"></span>High</div>
+      </div>
+      <div id="heatmap"></div>
+      <div class="hm-days" id="hm-days"></div>
+    </div>
+    <div class="glass-card">
+      <div class="card-hd"><span class="card-ttl">Faculty Workload</span></div>
+      <div id="workload-list"></div>
+    </div>
+    <div class="glass-card">
+      <div class="card-hd"><span class="card-ttl">Weekly Summary</span></div>
+      <div id="summary-items"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ GRAPH ═══════════ -->
+<section class="section" id="graph">
+  <div class="sec-header">
+    <div>
+      <h2 class="sec-title">Graph Coloring Visualizer</h2>
+      <p class="sec-desc">Conflict graph visualization using chromatic coloring algorithm</p>
+    </div>
+    <div style="display:flex;gap:10px;align-items:center">
+      <select class="dept-select-sm" id="graph-dept">
+        <option value="CSE">CSE</option><option value="AIML">AI &amp; ML</option><option value="ECE">ECE</option><option value="IT">IT</option><option value="MECH">Mechanical</option><option value="CIVIL">Civil</option>
+      </select>
+      <button class="btn-secondary" id="animate-graph-btn">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+        Animate
+      </button>
+    </div>
+  </div>
+  <div class="graph-layout">
+    <div class="glass-card graph-canvas-wrap">
+      <canvas id="graph-canvas"></canvas>
+      <div class="graph-tip" id="graph-tip"></div>
+    </div>
+    <div class="graph-side">
+      <div class="glass-card">
+        <div class="card-hd"><span class="card-ttl">Color Legend</span></div>
+        <div id="graph-legend"></div>
+      </div>
+      <div class="glass-card">
+        <div class="card-hd"><span class="card-ttl">Graph Metrics</span></div>
+        <div id="graph-metrics"></div>
+      </div>
+      <div class="glass-card">
+        <div class="card-hd"><span class="card-ttl">Algorithm Steps</span></div>
+        <div class="algo-steps" id="algo-steps"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Floating AI Insights -->
+<div class="ai-panel" id="ai-panel">
+  <div class="ai-panel-hd">
+    <span><span class="aipulse"></span>AI Insights</span>
+    <button id="close-panel">×</button>
+  </div>
+  <div class="ai-panel-body" id="ai-panel-body"></div>
+</div>
+<button class="ai-fab" id="ai-fab" title="AI Insights">
+  <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg>
+</button>
+
+<div id="toasts"></div>
+
+<script src="./script.js"></script>
+</body>
+</html>
